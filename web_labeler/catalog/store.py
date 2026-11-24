@@ -2956,6 +2956,17 @@ def list_inbox(settings: CatalogSettings, today: Optional[str] = None) -> Dict[s
                 by_identity[d.identity_id] = d
             elif d.article_id:
                 by_article[d.article_id] = d
+    # A rejected proposal only drops the proposal: the article stays in the main list until someone decides it,
+    # even when it has not sold for a while (owner 25.11: "odbijanje predloga ne sklanja piće").
+    by_id = {d.decision_id: d for d in decisions}
+    rejected_ids, rejected_articles = set(), set()
+    for d in decisions:
+        p = by_id.get(d.target) if d.kind == "reject" else None
+        if p is not None:
+            if p.identity_id:
+                rejected_ids.add(p.identity_id)
+            elif p.article_id:
+                rejected_articles.add(p.article_id)
     flows = _flows(settings, current, decisions)
     items, dormant, later = [], [], []
     for v in _sorted(current.values()):
@@ -2967,7 +2978,8 @@ def list_inbox(settings: CatalogSettings, today: Optional[str] = None) -> Dict[s
         if v.identity_id in snoozed:
             item["snoozed_until"] = snoozed[v.identity_id]
             later.append(item)
-        elif v.state == "pending" or proposal is not None:
+        elif (v.state == "pending" or proposal is not None or v.identity_id in rejected_ids
+              or v.article_id in rejected_articles or v.source_article_id in rejected_articles):
             items.append(item)
         else:
             dormant.append(item)

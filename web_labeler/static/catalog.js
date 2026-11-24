@@ -1284,10 +1284,12 @@
     await loadChoices();
     const title = el("h2", "catalogTitle", "Za odluku ");
     title.append(el("span", "catalogCount", `${data.counts.waiting} artikala`));
-    const intro = el("div", "catalogSubhead",
+    const intro = el("div", "catalogSubhead catalogIntro",
       "Svaki artikal iz kase koji nema klasu. Za svaki izaberi jedno: Ne pratimo (blacklist), Postojeća klasa (sigurno), " +
       "Predloži klasu (*) (verovatno, treba proveriti ili dotrenirati), Nova klasa, ili Odloži za sada (vraća se za 30 dana). " +
-      "Odluka važi odmah i upisuje se u Istoriju odluka.");
+      "Odluka važi odmah i upisuje se u Istoriju odluka. " +
+      "Ako ne znaš šta je piće, ne biraj ništa: artikal ostaje ovde, a kad stigne snimak, na kartici se pojavi dugme \"Pogledaj snimak\". " +
+      "Odbijanje predloga ne sklanja artikal sa liste.");
     const filters = el("div", "catalogViews");
     for (const [key, label] of INBOX_FILTERS) {
       const count = { items: data.counts.waiting, snoozed: data.counts.snoozed, dormant: data.counts.dormant }[key];

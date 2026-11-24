@@ -458,6 +458,15 @@ class ReleaseTests(unittest.TestCase):
         self.assertIn("provisional", inbox)
         self.assertIn("dormant", inbox)
 
+    def test_rejected_proposal_keeps_article_waiting(self):
+        """Owner 25.11: rejecting a proposal drops only the proposal; the article still waits for a decision."""
+        v = self.identity("NEW DRINK")
+        prop = catalog.record_decision(self.settings, "propose", "Claude (predlog)", "labeler", article_id=v["article_id"],
+                                       payload={"kind": "ignore", "change": {}}, reason="hrana")
+        catalog.record_decision(self.settings, "reject", "Vlasnik", "admin", target_id=prop["decision_id"], reason="čekam snimak")
+        item = next(i for i in store.list_inbox(self.settings)["items"] if i["name"] == "NEW DRINK")
+        self.assertIsNone(item["proposal"])
+
     def test_merge_proposal_from_inbox(self):
         v = self.identity("NEW DRINK")
         into = self.identity("Casa Vina")["article_id"]
