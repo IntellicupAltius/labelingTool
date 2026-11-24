@@ -34,6 +34,9 @@ pages:
   bottles-b80a96f29e: {heading: "VINO_FLASA_ROZE", classes: [VINO_FLASA_ROZE], note: "Izbačena klasa (24.11.): roze u kibli je VINO_KIBLA. Strana ostaje kao arhiva."}
   bottles-4741e89562: {heading: "VINO_FLASA_BELO", classes: [VINO_FLASA_BELO], note: "Izbačena klasa (24.11.): belo u kibli je VINO_KIBLA. Strana ostaje kao arhiva."}
   bottles-9d23cb5b9c: {heading: "ASPALL APPLE, SOMERSBY", classes: [SOMERSBY], note: "Mapa vodi ASPALL JABUKA u SOMERSBY; izgledaju isto."}
+  # Izvoz 24.11. 23:14 (24 strane): dodata strana VINO_FLASA_CRVENO, pa je i pregledna strana nova.
+  bottles-2eb3d591e7: {heading: "Pregled svih flaša", classes: [], note: "Pregledna strana celog modela (sa crvenim vinom)."}
+  bottles-8dc40485a6: {heading: "VINO_FLASA_CRVENO", classes: [VINO_FLASA_CRVENO], note: "Crveno vino u flaši ostaje svoja klasa; belo i roze idu u VINO_KIBLA."}
   bottles-01: {heading: "Pregled svih flaša", classes: [], note: "Pregledna strana celog modela."}
   bottles-02: {heading: "AQUA VIVA", classes: [AQUA_VIVA]}
   bottles-03: {heading: "KNJAZ MILOS, LIMUN, MANDARINA", classes: [KNJAZ_MILOS]}
@@ -64,6 +67,21 @@ pages:
   cups-09: {heading: "IRISH COFFE", classes: [IRISH_COFFE]}
   cups-10: {heading: "MOKA, MOKA KAFA EXTRA", classes: [MOKA]}
   cups-11: {heading: "CAPPUCCINO, ESPRESSO SA MLEKOM, DUPLI ESPRESSO", classes: [ESPRESSO_KAFA_VECA, ESPRESO_KAFA_VECA_NOVA], confidence: low, note: "Velika šolja; nije jasno da li stara ili nova."}
+  # Cups, izvoz 24.11. 23:18: promenjene strane 1, 6, 8, 9, 11 (nove slike, dodati MATCHA LATTE i KAFA ZA DECU).
+  cups-8606732e73: {heading: "Pregled svih šoljica", classes: [], note: "Pregledna strana celog modela."}
+  cups-3d2c46b2cc: {heading: "CAFFE LATTE, LATTE SA UKUSIMA, MATCHA LATTE", classes: [CAFFE_LATTE]}
+  cups-5bdef84094: {heading: "KUVANO VINO", classes: [KUVANO_VINO]}
+  cups-c900bbd345: {heading: "IRISH COFFE", classes: [IRISH_COFFE]}
+  cups-bcc0f08feb: {heading: "CAPPUCCINO, ESPRESSO SA MLEKOM, DUPLI ESPRESSO, KAFA ZA DECU", classes: [ESPRESSO_KAFA_VECA, ESPRESO_KAFA_VECA_NOVA], confidence: low, note: "Velika šolja; u treningu su stara i nova spojene u ESPRESSO_KAFA."}
+
+  # Glasses, izvoz 24.11. 23:18: promenjene strane 2, 5, 15, 20, 24, 30 i nova strana 35.
+  glasses-befbd5f24e: {heading: "OBICNA_TAMNO", classes: [OBICNA_TAMNO], note: "Dodat MIX SOK - TAMNI (borovnica, coca cola)."}
+  glasses-e272f67486: {heading: "TOCENO_STELA", classes: [TOCENO_STELA]}
+  glasses-948ec2b607: {heading: "VISOKA_USKA_PROVIDNO", classes: [VISOKA_USKA_PROVIDNO]}
+  glasses-adc1a2c7a0: {heading: "OBICNA_CRVENO", classes: [OBICNA_CRVENO]}
+  glasses-207c99f70b: {heading: "KREM_ZA_PONETI", classes: [KREM_ZA_PONETI], note: "Plazma sejk za poneti, Barselona 0.30 za poneti."}
+  glasses-b23bd6af9a: {heading: "OBICNA_NARANDZASTO", classes: [OBICNA_NARANDZASTO], note: "Dodat MIX SOK - AMBER (jabuka)."}
+  glasses-f5cf7b6c35: {heading: "OBICNA_TAMNO_CRVENO", classes: [OBICNA_TAMNO_CRVENO], note: "Day Dreaming, domaći ledeni čaj 0.30 (crveni)."}
 
   glasses-01: {heading: "OBICNA_PLAVO", classes: [OBICNA_PLAVO]}
   glasses-02: {heading: "OBICNA_TAMNO", classes: [OBICNA_TAMNO]}
