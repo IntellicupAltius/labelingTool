@@ -675,10 +675,16 @@ function renderCaseInfoBanner() {
   const cls   = info.detected_class || info.target_class || "";
   banner.style.display = "block";
   banner.style.cssText = `display:block; padding:6px 12px; background:${bg}; border-left:3px solid ${color}; font-size:12px; color:#e2e8f0; line-height:1.5;`;
+  const collapsed = !!state.bannerCollapsed;
+  const plain = String(info.instruction).replace(/<[^>]*>/g, "");
+  const shown = collapsed ? (plain.length > 110 ? plain.slice(0, 110) + "…" : plain) : info.instruction;
   banner.innerHTML =
+    `<button id="bannerToggle" class="btn" style="float:right;margin-left:10px;padding:1px 8px;font-size:11px;">${collapsed ? "▸ Prikaži uputstvo" : "▾ Sakrij uputstvo"}</button>` +
     `<span style="background:${color};color:#fff;border-radius:3px;padding:1px 6px;font-weight:700;margin-right:8px;">${badge}</span>` +
     (cls ? `<strong>${cls}</strong> — ` : "") +
-    info.instruction;
+    shown;
+  const tg = document.getElementById("bannerToggle");
+  if (tg) tg.onclick = () => { state.bannerCollapsed = !state.bannerCollapsed; renderCaseInfoBanner(); };
 }
 
 function setMode(mode) {
@@ -3213,9 +3219,9 @@ let _fixerZoneSig = null;
 
 function syncFixerZone() {
   const bar = $("fixerZoneBar"), svg = $("fixerZoneSvg"), badge = $("fixerZoneBadge");
-  const active = state.mode === "dataset" && (state.datasetLoaded || state.rawLoaded) && state.imgW > 0;
+  const active = ((state.mode === "dataset" && (state.datasetLoaded || state.rawLoaded)) || (state.mode === "video" && state.videoLoaded)) && state.imgW > 0;
   bar.classList.toggle("hidden", !active);
-  const name = active ? (state.zoneName || "") : "";
+  const name = active ? (state.mode === "video" ? (state.videoName || "") : (state.zoneName || "")) : "";
   const d = name ? review.roiData.get(name) : null;
   const dpr = window.devicePixelRatio || 1;
   const sig = [active, name, !!d, d && d.status, review.showRoi, state.canvas.width, state.canvas.height,
@@ -3364,6 +3370,10 @@ function installHotkeys() {
     if (state.mode === "dataset" && state.datasetLoaded && !state.rawLoaded && (e.key === "n" || e.key === "N")
         && !e.ctrlKey && !e.metaKey && !e.altKey && !e.repeat && !isTypingTarget(e.target)) {
       e.preventDefault(); await gotoPendingImage(e.shiftKey ? -1 : 1); return;
+    }
+
+    if (state.mode === "video" && (e.key === "o" || e.key === "O") && !e.ctrlKey && !e.metaKey && !e.altKey && !e.repeat && !isTypingTarget(e.target)) {
+      e.preventDefault(); toggleFixerZone(); return;   // O = camera crop zone on/off (also in the Video Labeler)
     }
 
     if (state.mode === "dataset") {
@@ -3520,6 +3530,7 @@ async function init() {
     ]);
     state.hintData = (hintsRes && hintsRes.detected_class) ? hintsRes : null;
     state.caseInfo = (infoRes && infoRes.instruction) ? infoRes : null;
+    state.bannerCollapsed = false;   // every new clip starts with the instruction open
     applyCatalogPreselect(state.hintData);
     renderCaseInfoBanner();
     updateSeekBar();
