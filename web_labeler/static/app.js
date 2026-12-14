@@ -1703,6 +1703,23 @@ async function refreshLists() {
   }
 }
 
+function _fmtClock(sec) {
+  sec = Math.max(0, Math.floor(sec));
+  return `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, "0")}`;
+}
+
+// Progress bar under the transport buttons: position = frame index, label = clip time / total.
+function updateSeekBar() {
+  const sl = document.getElementById("seekSlider");
+  const tx = document.getElementById("seekText");
+  if (!sl || !tx) return;
+  const fps = state.fps || 25;
+  const total = Math.max(0, (state.totalFrames || 0) - 1);
+  sl.max = String(total);
+  sl.value = String(Math.min(state.frameIdx || 0, total));
+  tx.textContent = `${_fmtClock((state.frameIdx || 0) / fps)} / ${_fmtClock(total / fps)}`;
+}
+
 async function renderFrame(idx) {
   // Invalidate any in-flight render; only the newest navigation may update the UI.
   const mySeq = ++state.navSeq;
@@ -1713,6 +1730,7 @@ async function renderFrame(idx) {
   // Use the real index the server returned (esp. near end-of-video).
   state.frameIdx = frameIdx;
   state.playCursor = state.frameIdx;
+  updateSeekBar();
   const url = URL.createObjectURL(blob);
   await new Promise((resolve, reject) => {
     state.img.onload = () => resolve();
@@ -3457,6 +3475,7 @@ async function init() {
     state.frameIdx = 0;
     state.dirty = false;
     stopPlayback();
+    updateSeekBar();
     // Rebuild speed map for this video's actual FPS, then refresh label.
     speedMap = buildSpeedMap();
     $("speedText").textContent = speedMap[state.speed].label;
@@ -4045,6 +4064,13 @@ async function init() {
   };
 
   $("playBtn").onclick = () => togglePlay();
+  $("seekSlider").oninput = (e) => {
+    stopPlayback();
+    const v = parseInt(e.target.value, 10);
+    const fps = state.fps || 25;
+    $("seekText").textContent = `${_fmtClock(v / fps)} / ${_fmtClock(Math.max(0, (state.totalFrames || 1) - 1) / fps)}`;
+    gotoFrame(v);
+  };
   $("startBtn").onclick = async () => { stopPlayback(); await gotoFrame(0); };
   $("endBtn").onclick = async () => { stopPlayback(); await gotoFrame(state.totalFrames - 1); };
   function skip10s(dir) {
