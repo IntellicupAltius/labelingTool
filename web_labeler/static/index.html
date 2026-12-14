@@ -198,7 +198,11 @@
         <!-- Video progress bar under the picture (like any player): current time, slider, total time -->
         <div id="seekRow" style="display:flex;align-items:center;gap:10px;padding:6px 4px 2px;">
           <span id="seekCur" style="color:var(--muted);font-size:13px;min-width:44px;text-align:right;">0:00</span>
-          <input id="seekSlider" type="range" min="0" max="0" step="1" value="0" style="flex:1;"/>
+          <div style="position:relative;flex:1;display:flex;align-items:center;padding-bottom:10px;">
+            <input id="seekSlider" type="range" min="0" max="0" step="1" value="0" style="flex:1;"/>
+            <div id="seekFocus" title="Momenat UV-a" style="position:absolute;bottom:0;height:7px;background:#f97316;border-radius:3px;display:none;pointer-events:none;"></div>
+          </div>
+          <span id="seekFocusText" style="color:#f97316;font-size:12px;"></span>
           <span id="seekTot" style="color:var(--muted);font-size:13px;min-width:44px;">0:00</span>
         </div>
 

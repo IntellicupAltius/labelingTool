@@ -1718,7 +1718,29 @@ function updateSeekBar() {
   sl.value = String(Math.min(state.frameIdx || 0, total));
   document.getElementById("seekCur").textContent = _fmtClock((state.frameIdx || 0) / fps);
   document.getElementById("seekTot").textContent = _fmtClock(total / fps);
+  updateSeekFocus();
 }
+
+// UV clips: colour the moment when the UV happens (from the hints sidecar) on the progress bar.
+function updateSeekFocus() {
+  const el = document.getElementById("seekFocus");
+  const tx = document.getElementById("seekFocusText");
+  if (!el || !tx) return;
+  const h = state.hintData;
+  const fps = state.fps || 25;
+  const totalSec = Math.max(1, ((state.totalFrames || 1) - 1) / fps);
+  if (h && h.focus_start_sec != null && h.focus_end_sec != null) {
+    const a = Math.max(0, h.focus_start_sec), b = Math.min(totalSec, h.focus_end_sec);
+    el.style.left = `${(a / totalSec) * 100}%`;
+    el.style.width = `${Math.max(0.5, ((b - a) / totalSec) * 100)}%`;
+    el.style.display = "block";
+    tx.textContent = `UV: ${_fmtClock(a)}–${_fmtClock(b)}`;
+  } else {
+    el.style.display = "none";
+    tx.textContent = "";
+  }
+}
+
 
 async function renderFrame(idx) {
   // Invalidate any in-flight render; only the newest navigation may update the UI.
@@ -3500,6 +3522,7 @@ async function init() {
     state.caseInfo = (infoRes && infoRes.instruction) ? infoRes : null;
     applyCatalogPreselect(state.hintData);
     renderCaseInfoBanner();
+    updateSeekBar();
   }
 
   // populate selects
