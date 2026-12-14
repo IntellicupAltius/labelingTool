@@ -775,3 +775,6 @@ body.peeking #currentList, body.peeking #globalList { opacity: 0.55; cursor: not
   background: rgba(255, 214, 0, 0.12);
   box-shadow: inset 3px 0 0 #ffd600;
 }
+
+/* progress bar belongs to the Video Labeler only */
+.transport.hidden ~ #seekRow { display: none !important; }

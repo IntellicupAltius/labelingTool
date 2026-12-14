@@ -1711,13 +1711,13 @@ function _fmtClock(sec) {
 // Progress bar under the transport buttons: position = frame index, label = clip time / total.
 function updateSeekBar() {
   const sl = document.getElementById("seekSlider");
-  const tx = document.getElementById("seekText");
-  if (!sl || !tx) return;
+  if (!sl) return;
   const fps = state.fps || 25;
   const total = Math.max(0, (state.totalFrames || 0) - 1);
   sl.max = String(total);
   sl.value = String(Math.min(state.frameIdx || 0, total));
-  tx.textContent = `${_fmtClock((state.frameIdx || 0) / fps)} / ${_fmtClock(total / fps)}`;
+  document.getElementById("seekCur").textContent = _fmtClock((state.frameIdx || 0) / fps);
+  document.getElementById("seekTot").textContent = _fmtClock(total / fps);
 }
 
 async function renderFrame(idx) {
@@ -1863,6 +1863,7 @@ function startPlayback() {
       // update image
       state.frameIdx = frameIdx;
       state.playCursor = frameIdx;
+      updateSeekBar();
       const url = URL.createObjectURL(blob);
       await new Promise((resolve, reject) => {
         state.img.onload = () => resolve();
@@ -4067,8 +4068,7 @@ async function init() {
   $("seekSlider").oninput = (e) => {
     stopPlayback();
     const v = parseInt(e.target.value, 10);
-    const fps = state.fps || 25;
-    $("seekText").textContent = `${_fmtClock(v / fps)} / ${_fmtClock(Math.max(0, (state.totalFrames || 1) - 1) / fps)}`;
+    document.getElementById("seekCur").textContent = _fmtClock(v / (state.fps || 25));
     gotoFrame(v);
   };
   $("startBtn").onclick = async () => { stopPlayback(); await gotoFrame(0); };

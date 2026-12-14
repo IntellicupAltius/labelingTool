@@ -176,11 +176,6 @@
             <input id="speedSlider" type="range" min="1" max="6" step="1" value="4"/>
             <div id="speedText" class="speedText">x6</div>
           </div>
-          <!-- Progress bar: how long the clip is and where we are (click/drag to jump) -->
-          <div id="seekRow" style="flex:1 1 100%;display:flex;align-items:center;gap:10px;">
-            <input id="seekSlider" type="range" min="0" max="0" step="1" value="0" style="flex:1;"/>
-            <span id="seekText" style="color:var(--muted);font-size:12px;min-width:110px;text-align:right;">0:00 / 0:00</span>
-          </div>
         </div>
 
         <div id="caseInfoBanner" style="display:none;"></div>
@@ -198,6 +193,13 @@
           <div id="fixerZoneBadge" class="reviewRoiBadge hidden"></div>
           <div id="peekBadge" class="peekBadge hidden">Boxes hidden — hold B · editing locked</div>
           <div id="zoomBadge" class="zoomBadge hidden"></div>
+        </div>
+
+        <!-- Video progress bar under the picture (like any player): current time, slider, total time -->
+        <div id="seekRow" style="display:flex;align-items:center;gap:10px;padding:6px 4px 2px;">
+          <span id="seekCur" style="color:var(--muted);font-size:13px;min-width:44px;text-align:right;">0:00</span>
+          <input id="seekSlider" type="range" min="0" max="0" step="1" value="0" style="flex:1;"/>
+          <span id="seekTot" style="color:var(--muted);font-size:13px;min-width:44px;">0:00</span>
         </div>
 
         <div class="hint">
